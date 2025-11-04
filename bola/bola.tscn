@@ -1,0 +1,37 @@
+[gd_scene load_steps=5 format=3 uid="uid://6oksmh2fgxb7"]
+
+[ext_resource type="Script" uid="uid://bnpldxppbyld1" path="res://bola/bola.gd" id="1_nik13"]
+[ext_resource type="Resource" uid="uid://rboaqsfu8wcg" path="res://Resources/Bolas/Bola1.tres" id="2_2bs60"]
+[ext_resource type="Texture2D" uid="uid://h0x05je77qnd" path="res://bola/bola de hoquei.png" id="2_jewox"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_dp8pa"]
+radius = 30.0666
+
+[node name="bola" type="Area2D"]
+scale = Vector2(0.3, 0.3)
+collision_layer = 3
+collision_mask = 3
+script = ExtResource("1_nik13")
+data = ExtResource("2_2bs60")
+
+[node name="BolaDeHoquei" type="Sprite2D" parent="."]
+position = Vector2(0.666664, 0.666664)
+scale = Vector2(0.958333, 0.958333)
+texture = ExtResource("2_jewox")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_dp8pa")
+
+[node name="tempo" type="Timer" parent="."]
+one_shot = true
+
+[node name="tempo_stickada" type="Timer" parent="."]
+wait_time = 0.5
+one_shot = true
+
+[node name="Line2D" type="Line2D" parent="."]
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="timeout" from="tempo" to="." method="_on_tempo_timeout"]
+[connection signal="timeout" from="tempo_stickada" to="." method="_on_tempo_stickada_timeout"]

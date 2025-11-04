@@ -1,0 +1,733 @@
+[gd_scene load_steps=20 format=3 uid="uid://dayyxgy6u0bk7"]
+
+[ext_resource type="FontFile" uid="uid://bvitrykaosawj" path="res://Menus/04B_30__.TTF" id="2_ej4f8"]
+[ext_resource type="Texture2D" uid="uid://c5vh775qnp3h7" path="res://Campos/campo de hoquei.png" id="3_v8sub"]
+[ext_resource type="Texture2D" uid="uid://b4xmy6j48mh6n" path="res://Campos/campo de gelo.png" id="4_qjl4g"]
+[ext_resource type="Texture2D" uid="uid://d4fgjxuvlj851" path="res://Campos/campo de lava.png" id="5_e0y2f"]
+
+[sub_resource type="GDScript" id="GDScript_w3v5x"]
+script/source = "extends Control
+@onready var camera_2d: Camera2D = $Camera2D
+
+
+
+
+
+func _on_mapa_1_pressed() -> void:
+	var tween = create_tween()
+	var y = $\"VBoxContainer/Mapa 1\".global_position.y+$\"VBoxContainer/Mapa 1\".size.y/2
+	var x =  $\"VBoxContainer/Mapa 1\".global_position.x+$\"VBoxContainer/Mapa 1\".size.x/2
+	tween.set_parallel(true)
+	tween.tween_property(camera_2d,\"position\",Vector2(x,y),1)
+	tween.tween_property(camera_2d,\"zoom\",Vector2(5,5),1)
+	var tween2 = create_tween()
+	tween2.tween_property($Mapa1FrontImage,\"modulate\",Color(\"ffffff00\"),0.2)
+
+
+func _on_voltar_nivel_1_pressed() -> void:
+	var tween = create_tween()
+	var centro_tela = get_viewport_rect().size / 2
+	tween.set_parallel(true)
+	tween.tween_property(camera_2d, \"position\", centro_tela, 1)
+	tween.tween_property(camera_2d, \"zoom\", Vector2(1, 1), 1)
+	var tween2 = create_tween()
+	tween2.tween_property($Mapa1FrontImage,\"modulate\",Color(\"ffffff\"),0.2)
+	tween2.tween_property($Mapa2FrontImage,\"modulate\",Color(\"ffffff\"),0.2)
+	tween2.tween_property($Mapa3FrontImage,\"modulate\",Color(\"ffffff\"),0.2)
+
+
+
+
+func _on_mapa_2_pressed() -> void:
+	var tween = create_tween()
+	var y = $\"VBoxContainer/Mapa 1\".global_position.y + $\"VBoxContainer/Mapa 1\".size.y / 2
+	var x = get_viewport_rect().size.x / 2
+	tween.set_parallel(true)
+	tween.tween_property(camera_2d, \"position\", Vector2(x, y), 1)
+	tween.tween_property(camera_2d, \"zoom\", Vector2(5, 5), 1)
+	var tween2 = create_tween()
+	tween2.tween_property($Mapa2FrontImage,\"modulate\",Color(\"ffffff00\"),0.2)
+
+
+func _on_mapa_3_pressed() -> void:
+	var tween = create_tween()
+
+	var y = $\"VBoxContainer/Mapa 1\".global_position.y + $\"VBoxContainer/Mapa 1\".size.y / 2
+	var x = $\"VBoxContainer/Mapa 3\".global_position.x + $\"VBoxContainer/Mapa 3\".size.x / 2
+	tween.set_parallel(true)
+	tween.tween_property(camera_2d, \"position\", Vector2(x, y), 1)
+	tween.tween_property(camera_2d, \"zoom\", Vector2(5.5, 5.5), 1)
+	var tween2 = create_tween()
+	tween2.tween_property($Mapa3FrontImage,\"modulate\",Color(\"ffffff00\"),0.2)
+
+
+
+
+
+func _on_voltar_menu_pressed() -> void:
+	get_tree().change_scene_to_file(\"res://Menus/modos_de_jogo.tscn\")
+"
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_l5nfr"]
+texture = ExtResource("3_v8sub")
+modulate_color = Color(0.454524, 0.454524, 0.454524, 1)
+
+[sub_resource type="GDScript" id="GDScript_yyi1j"]
+script/source = "extends Control
+@onready var camera_2d: Camera2D = $Camera2D
+
+
+
+
+
+func _on_mapa_1_pressed() -> void:
+	var tween = create_tween()
+	var y = $\"VBoxContainer/Mapa 1\".global_position.y+$\"VBoxContainer/Mapa 1\".size.y/2
+	var x =  $\"VBoxContainer/Mapa 1\".global_position.x+$\"VBoxContainer/Mapa 1\".size.x/2
+	tween.set_parallel(true)
+	tween.tween_property(camera_2d,\"position\",Vector2(x,y),1)
+	tween.tween_property(camera_2d,\"zoom\",Vector2(5,5),1)
+	var tween2 = create_tween()
+	tween2.tween_property($Mapa1FrontImage,\"modulate\",Color(\"ffffff00\"),0.2)
+
+
+func _on_voltar_nivel_1_pressed() -> void:
+	var tween = create_tween()
+	var centro_tela = get_viewport_rect().size / 2
+	tween.set_parallel(true)
+	tween.tween_property(camera_2d, \"position\", centro_tela, 1)
+	tween.tween_property(camera_2d, \"zoom\", Vector2(1, 1), 1)
+	var tween2 = create_tween()
+	tween2.tween_property($Mapa1FrontImage,\"modulate\",Color(\"ffffff\"),0.2)
+	tween2.tween_property($Mapa2FrontImage,\"modulate\",Color(\"ffffff\"),0.2)
+	tween2.tween_property($Mapa3FrontImage,\"modulate\",Color(\"ffffff\"),0.2)
+
+
+
+
+func _on_mapa_2_pressed() -> void:
+	var tween = create_tween()
+	var y = $\"VBoxContainer/Mapa 1\".global_position.y + $\"VBoxContainer/Mapa 1\".size.y / 2
+	var x = get_viewport_rect().size.x / 2
+	tween.set_parallel(true)
+	tween.tween_property(camera_2d, \"position\", Vector2(x, y), 1)
+	tween.tween_property(camera_2d, \"zoom\", Vector2(5, 5), 1)
+	var tween2 = create_tween()
+	tween2.tween_property($Mapa2FrontImage,\"modulate\",Color(\"ffffff00\"),0.2)
+
+
+func _on_mapa_3_pressed() -> void:
+	var tween = create_tween()
+
+	var y = $\"VBoxContainer/Mapa 1\".global_position.y + $\"VBoxContainer/Mapa 1\".size.y / 2
+	var x = $\"VBoxContainer/Mapa 3\".global_position.x + $\"VBoxContainer/Mapa 3\".size.x / 2
+	tween.set_parallel(true)
+	tween.tween_property(camera_2d, \"position\", Vector2(x, y), 1)
+	tween.tween_property(camera_2d, \"zoom\", Vector2(5.5, 5.5), 1)
+	var tween2 = create_tween()
+	tween2.tween_property($Mapa3FrontImage,\"modulate\",Color(\"ffffff00\"),0.2)
+
+
+func _on_voltar_treino_pressed() -> void:
+	get_tree().change_scene_to_file(\"res://Menus/modos_de_jogo.tscn\")
+"
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_gk4w1"]
+bg_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+shadow_size = 1
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_oe1xi"]
+bg_color = Color(0.889926, 0.708753, 0.573452, 1)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+shadow_size = 5
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_psxvv"]
+texture = ExtResource("3_v8sub")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_7thio"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_5elrd"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_45csx"]
+texture = ExtResource("4_qjl4g")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_22g06"]
+texture = ExtResource("5_e0y2f")
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_7thio"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ua66l"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_5elrd"]
+texture = ExtResource("3_v8sub")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ua66l"]
+texture = ExtResource("4_qjl4g")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_kuc3v"]
+texture = ExtResource("5_e0y2f")
+
+[node name="modos de jogo" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = SubResource("GDScript_w3v5x")
+
+[node name="Panel" type="Panel" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_l5nfr")
+script = SubResource("GDScript_yyi1j")
+
+[node name="nivel" type="Label" parent="Panel"]
+layout_mode = 0
+offset_left = 243.0
+offset_top = 266.0
+offset_right = 385.0
+offset_bottom = 283.0
+theme_override_font_sizes/font_size = 11
+text = "Escolha um nivel"
+
+[node name="voltar_nivel_1" type="Button" parent="Panel/nivel"]
+layout_mode = 0
+offset_left = 45.0
+offset_top = 72.0
+offset_right = 93.0
+offset_bottom = 84.0
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(0.592428, 0.296089, 0.108924, 1)
+theme_override_colors/font_focus_color = Color(0.592157, 0.298039, 0.109804, 1)
+theme_override_colors/font_pressed_color = Color(0.592157, 0.298039, 0.109804, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.592157, 0.298039, 0.109804, 1)
+theme_override_fonts/font = ExtResource("2_ej4f8")
+theme_override_font_sizes/font_size = 8
+theme_override_styles/normal = SubResource("StyleBoxFlat_gk4w1")
+theme_override_styles/pressed_mirrored = SubResource("StyleBoxFlat_gk4w1")
+theme_override_styles/hover = SubResource("StyleBoxFlat_oe1xi")
+text = "Voltar
+"
+
+[node name="nivel 1" type="Button" parent="Panel/nivel"]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 32.0
+offset_right = 39.0
+offset_bottom = 50.0
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(0.592428, 0.296089, 0.108924, 1)
+theme_override_colors/font_focus_color = Color(0.592157, 0.298039, 0.109804, 1)
+theme_override_colors/font_pressed_color = Color(0.592157, 0.298039, 0.109804, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.592157, 0.298039, 0.109804, 1)
+theme_override_fonts/font = ExtResource("2_ej4f8")
+theme_override_font_sizes/font_size = 14
+theme_override_styles/normal = SubResource("StyleBoxFlat_gk4w1")
+theme_override_styles/pressed_mirrored = SubResource("StyleBoxFlat_gk4w1")
+theme_override_styles/hover = SubResource("StyleBoxFlat_oe1xi")
+text = "1
+"
+
+[node name="nivel 2" type="Button" parent="Panel/nivel"]
+layout_mode = 0
+offset_left = 59.0
+offset_top = 32.0
+offset_right = 78.0
+offset_bottom = 50.0
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(0.592428, 0.296089, 0.108924, 1)
+theme_override_colors/font_focus_color = Color(0.592157, 0.298039, 0.109804, 1)
+theme_override_colors/font_pressed_color = Color(0.592157, 0.298039, 0.109804, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.592157, 0.298039, 0.109804, 1)
+theme_override_fonts/font = ExtResource("2_ej4f8")
+theme_override_font_sizes/font_size = 14
+theme_override_styles/normal = SubResource("StyleBoxFlat_gk4w1")
+theme_override_styles/pressed_mirrored = SubResource("StyleBoxFlat_gk4w1")
+theme_override_styles/hover = SubResource("StyleBoxFlat_oe1xi")
+text = "2
+"
+
+[node name="nivel 3" type="Button" parent="Panel/nivel"]
+layout_mode = 0
+offset_left = 99.0
+offset_top = 32.0
+offset_right = 118.0
+offset_bottom = 50.0
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(0.592428, 0.296089, 0.108924, 1)
+theme_override_colors/font_focus_color = Color(0.592157, 0.298039, 0.109804, 1)
+theme_override_colors/font_pressed_color = Color(0.592157, 0.298039, 0.109804, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.592157, 0.298039, 0.109804, 1)
+theme_override_fonts/font = ExtResource("2_ej4f8")
+theme_override_font_sizes/font_size = 14
+theme_override_styles/normal = SubResource("StyleBoxFlat_gk4w1")
+theme_override_styles/pressed_mirrored = SubResource("StyleBoxFlat_gk4w1")
+theme_override_styles/hover = SubResource("StyleBoxFlat_oe1xi")
+text = "3
+"
+
+[node name="VBoxContainer" type="HBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -391.0
+offset_top = -81.0
+offset_right = 389.0
+offset_bottom = 53.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 8
+
+[node name="Mapa 1" type="Button" parent="VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/normal = SubResource("StyleBoxTexture_psxvv")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_7thio")
+theme_override_styles/hover = SubResource("StyleBoxTexture_psxvv")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_5elrd")
+
+[node name="Mapa 2" type="Button" parent="VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/normal = SubResource("StyleBoxTexture_45csx")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_45csx")
+theme_override_styles/hover = SubResource("StyleBoxTexture_45csx")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_5elrd")
+
+[node name="Mapa 3" type="Button" parent="VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/normal = SubResource("StyleBoxTexture_22g06")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_22g06")
+theme_override_styles/hover = SubResource("StyleBoxTexture_22g06")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_5elrd")
+
+[node name="mapas" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -366.0
+offset_top = -196.0
+offset_right = 369.0
+offset_bottom = -112.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_shadow_color = Color(0.821195, 0.45784, 0.172879, 1)
+theme_override_constants/shadow_offset_x = 5
+theme_override_fonts/font = ExtResource("2_ej4f8")
+theme_override_font_sizes/font_size = 38
+text = "Escolha um dos Mapas"
+horizontal_alignment = 1
+
+[node name="normal" type="Label" parent="."]
+layout_mode = 0
+offset_left = 210.0
+offset_top = 389.0
+offset_right = 490.0
+offset_bottom = 430.0
+theme_override_font_sizes/font_size = 22
+text = "Mapa Padrao"
+
+[node name="gelo" type="Label" parent="."]
+layout_mode = 0
+offset_left = 465.0
+offset_top = 389.0
+offset_right = 782.0
+offset_bottom = 430.0
+theme_override_font_sizes/font_size = 22
+text = "Mapa de gelo"
+
+[node name="lava" type="Label" parent="."]
+layout_mode = 0
+offset_left = 723.0
+offset_top = 389.0
+offset_right = 1040.0
+offset_bottom = 430.0
+theme_override_font_sizes/font_size = 22
+text = "Mapa de Lava"
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(576, 324)
+limit_left = 0
+limit_top = 0
+limit_right = 1152
+limit_bottom = 648
+
+[node name="Mapa1" type="Label" parent="."]
+layout_mode = 0
+offset_left = 243.0
+offset_top = 266.0
+offset_right = 385.0
+offset_bottom = 283.0
+theme_override_font_sizes/font_size = 11
+text = "Escolha um nivel"
+
+[node name="voltar_nivel_1" type="Button" parent="Mapa1"]
+layout_mode = 0
+offset_left = 45.0
+offset_top = 72.0
+offset_right = 93.0
+offset_bottom = 84.0
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(0.592428, 0.296089, 0.108924, 1)
+theme_override_colors/font_focus_color = Color(0.592157, 0.298039, 0.109804, 1)
+theme_override_colors/font_pressed_color = Color(0.592157, 0.298039, 0.109804, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.592157, 0.298039, 0.109804, 1)
+theme_override_fonts/font = ExtResource("2_ej4f8")
+theme_override_font_sizes/font_size = 8
+theme_override_styles/normal = SubResource("StyleBoxFlat_gk4w1")
+theme_override_styles/pressed_mirrored = SubResource("StyleBoxFlat_gk4w1")
+theme_override_styles/hover = SubResource("StyleBoxFlat_oe1xi")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_5elrd")
+text = "Voltar
+"
+
+[node name="nivel 1" type="Button" parent="Mapa1"]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 32.0
+offset_right = 39.0
+offset_bottom = 50.0
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(0.592428, 0.296089, 0.108924, 1)
+theme_override_colors/font_focus_color = Color(0.592157, 0.298039, 0.109804, 1)
+theme_override_fonts/font = ExtResource("2_ej4f8")
+theme_override_font_sizes/font_size = 14
+theme_override_styles/normal = SubResource("StyleBoxFlat_gk4w1")
+theme_override_styles/pressed_mirrored = SubResource("StyleBoxFlat_gk4w1")
+theme_override_styles/hover = SubResource("StyleBoxFlat_oe1xi")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_7thio")
+text = "1
+"
+
+[node name="nivel 2" type="Button" parent="Mapa1"]
+layout_mode = 0
+offset_left = 59.0
+offset_top = 32.0
+offset_right = 78.0
+offset_bottom = 50.0
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(0.592428, 0.296089, 0.108924, 1)
+theme_override_colors/font_focus_color = Color(0.592157, 0.298039, 0.109804, 1)
+theme_override_colors/font_pressed_color = Color(0.592157, 0.298039, 0.109804, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.592157, 0.298039, 0.109804, 1)
+theme_override_fonts/font = ExtResource("2_ej4f8")
+theme_override_font_sizes/font_size = 14
+theme_override_styles/normal = SubResource("StyleBoxFlat_gk4w1")
+theme_override_styles/pressed_mirrored = SubResource("StyleBoxFlat_gk4w1")
+theme_override_styles/hover = SubResource("StyleBoxFlat_oe1xi")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_5elrd")
+text = "2
+"
+
+[node name="nivel 3" type="Button" parent="Mapa1"]
+layout_mode = 0
+offset_left = 99.0
+offset_top = 32.0
+offset_right = 118.0
+offset_bottom = 50.0
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(0.592428, 0.296089, 0.108924, 1)
+theme_override_colors/font_focus_color = Color(0.592157, 0.298039, 0.109804, 1)
+theme_override_colors/font_pressed_color = Color(0.592157, 0.298039, 0.109804, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.592157, 0.298039, 0.109804, 1)
+theme_override_fonts/font = ExtResource("2_ej4f8")
+theme_override_font_sizes/font_size = 14
+theme_override_styles/normal = SubResource("StyleBoxFlat_gk4w1")
+theme_override_styles/pressed_mirrored = SubResource("StyleBoxFlat_gk4w1")
+theme_override_styles/hover = SubResource("StyleBoxFlat_oe1xi")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_5elrd")
+text = "3
+"
+
+[node name="Mapa2" type="Label" parent="."]
+layout_mode = 0
+offset_left = 506.0
+offset_top = 266.0
+offset_right = 648.0
+offset_bottom = 283.0
+theme_override_font_sizes/font_size = 11
+text = "Escolha um nivel"
+
+[node name="voltar_nivel_1" type="Button" parent="Mapa2"]
+layout_mode = 0
+offset_left = 45.0
+offset_top = 72.0
+offset_right = 93.0
+offset_bottom = 84.0
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(0.592428, 0.296089, 0.108924, 1)
+theme_override_colors/font_focus_color = Color(0.592157, 0.298039, 0.109804, 1)
+theme_override_colors/font_pressed_color = Color(0.592157, 0.298039, 0.109804, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.592157, 0.298039, 0.109804, 1)
+theme_override_fonts/font = ExtResource("2_ej4f8")
+theme_override_font_sizes/font_size = 8
+theme_override_styles/normal = SubResource("StyleBoxFlat_gk4w1")
+theme_override_styles/pressed_mirrored = SubResource("StyleBoxFlat_gk4w1")
+theme_override_styles/hover = SubResource("StyleBoxFlat_oe1xi")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_5elrd")
+text = "Voltar
+"
+
+[node name="nivel 1" type="Button" parent="Mapa2"]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 32.0
+offset_right = 39.0
+offset_bottom = 50.0
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(0.592428, 0.296089, 0.108924, 1)
+theme_override_colors/font_focus_color = Color(0.592157, 0.298039, 0.109804, 1)
+theme_override_colors/font_pressed_color = Color(0.592157, 0.298039, 0.109804, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.592157, 0.298039, 0.109804, 1)
+theme_override_fonts/font = ExtResource("2_ej4f8")
+theme_override_font_sizes/font_size = 14
+theme_override_styles/normal = SubResource("StyleBoxFlat_gk4w1")
+theme_override_styles/pressed_mirrored = SubResource("StyleBoxFlat_gk4w1")
+theme_override_styles/hover = SubResource("StyleBoxFlat_oe1xi")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_5elrd")
+text = "1
+"
+
+[node name="nivel 2" type="Button" parent="Mapa2"]
+layout_mode = 0
+offset_left = 59.0
+offset_top = 32.0
+offset_right = 78.0
+offset_bottom = 50.0
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(0.592428, 0.296089, 0.108924, 1)
+theme_override_colors/font_focus_color = Color(0.592157, 0.298039, 0.109804, 1)
+theme_override_colors/font_pressed_color = Color(0.592157, 0.298039, 0.109804, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.592157, 0.298039, 0.109804, 1)
+theme_override_fonts/font = ExtResource("2_ej4f8")
+theme_override_font_sizes/font_size = 14
+theme_override_styles/normal = SubResource("StyleBoxFlat_gk4w1")
+theme_override_styles/pressed_mirrored = SubResource("StyleBoxFlat_gk4w1")
+theme_override_styles/hover = SubResource("StyleBoxFlat_oe1xi")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_5elrd")
+text = "2
+"
+
+[node name="nivel 3" type="Button" parent="Mapa2"]
+layout_mode = 0
+offset_left = 99.0
+offset_top = 32.0
+offset_right = 118.0
+offset_bottom = 50.0
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(0.592428, 0.296089, 0.108924, 1)
+theme_override_colors/font_focus_color = Color(0.592157, 0.298039, 0.109804, 1)
+theme_override_colors/font_pressed_color = Color(0.592157, 0.298039, 0.109804, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.592157, 0.298039, 0.109804, 1)
+theme_override_fonts/font = ExtResource("2_ej4f8")
+theme_override_font_sizes/font_size = 14
+theme_override_styles/normal = SubResource("StyleBoxFlat_gk4w1")
+theme_override_styles/pressed_mirrored = SubResource("StyleBoxFlat_gk4w1")
+theme_override_styles/hover = SubResource("StyleBoxFlat_oe1xi")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_5elrd")
+text = "3
+"
+
+[node name="Mapa 3" type="Label" parent="."]
+layout_mode = 0
+offset_left = 769.0
+offset_top = 266.0
+offset_right = 911.0
+offset_bottom = 283.0
+theme_override_font_sizes/font_size = 11
+text = "Escolha um nivel"
+
+[node name="voltar_nivel_1" type="Button" parent="Mapa 3"]
+layout_mode = 0
+offset_left = 45.0
+offset_top = 72.0
+offset_right = 93.0
+offset_bottom = 84.0
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(0.592428, 0.296089, 0.108924, 1)
+theme_override_colors/font_focus_color = Color(0.592157, 0.298039, 0.109804, 1)
+theme_override_colors/font_pressed_color = Color(0.592157, 0.298039, 0.109804, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.592157, 0.298039, 0.109804, 1)
+theme_override_fonts/font = ExtResource("2_ej4f8")
+theme_override_font_sizes/font_size = 8
+theme_override_styles/normal = SubResource("StyleBoxFlat_gk4w1")
+theme_override_styles/pressed_mirrored = SubResource("StyleBoxFlat_gk4w1")
+theme_override_styles/hover = SubResource("StyleBoxFlat_oe1xi")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_ua66l")
+text = "Voltar
+"
+
+[node name="nivel 1" type="Button" parent="Mapa 3"]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 32.0
+offset_right = 39.0
+offset_bottom = 50.0
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(0.592428, 0.296089, 0.108924, 1)
+theme_override_colors/font_focus_color = Color(0.592157, 0.298039, 0.109804, 1)
+theme_override_colors/font_pressed_color = Color(0.592157, 0.298039, 0.109804, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.592157, 0.298039, 0.109804, 1)
+theme_override_fonts/font = ExtResource("2_ej4f8")
+theme_override_font_sizes/font_size = 14
+theme_override_styles/normal = SubResource("StyleBoxFlat_gk4w1")
+theme_override_styles/pressed_mirrored = SubResource("StyleBoxFlat_gk4w1")
+theme_override_styles/hover = SubResource("StyleBoxFlat_oe1xi")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_ua66l")
+text = "1
+"
+
+[node name="nivel 2" type="Button" parent="Mapa 3"]
+layout_mode = 0
+offset_left = 59.0
+offset_top = 32.0
+offset_right = 78.0
+offset_bottom = 50.0
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(0.592428, 0.296089, 0.108924, 1)
+theme_override_colors/font_focus_color = Color(0.592157, 0.298039, 0.109804, 1)
+theme_override_colors/font_pressed_color = Color(0.592157, 0.298039, 0.109804, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.592157, 0.298039, 0.109804, 1)
+theme_override_fonts/font = ExtResource("2_ej4f8")
+theme_override_font_sizes/font_size = 14
+theme_override_styles/normal = SubResource("StyleBoxFlat_gk4w1")
+theme_override_styles/pressed_mirrored = SubResource("StyleBoxFlat_gk4w1")
+theme_override_styles/hover = SubResource("StyleBoxFlat_oe1xi")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_ua66l")
+text = "2
+"
+
+[node name="nivel 3" type="Button" parent="Mapa 3"]
+layout_mode = 0
+offset_left = 99.0
+offset_top = 32.0
+offset_right = 118.0
+offset_bottom = 50.0
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(0.592428, 0.296089, 0.108924, 1)
+theme_override_colors/font_focus_color = Color(0.592157, 0.298039, 0.109804, 1)
+theme_override_colors/font_pressed_color = Color(0.592157, 0.298039, 0.109804, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.592157, 0.298039, 0.109804, 1)
+theme_override_fonts/font = ExtResource("2_ej4f8")
+theme_override_font_sizes/font_size = 14
+theme_override_styles/normal = SubResource("StyleBoxFlat_gk4w1")
+theme_override_styles/pressed_mirrored = SubResource("StyleBoxFlat_gk4w1")
+theme_override_styles/hover = SubResource("StyleBoxFlat_oe1xi")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_ua66l")
+text = "3
+"
+
+[node name="Voltar_menu" type="Button" parent="."]
+layout_mode = 0
+offset_left = 496.0
+offset_top = 478.0
+offset_right = 656.0
+offset_bottom = 525.0
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(0.592428, 0.296089, 0.108924, 1)
+theme_override_colors/font_focus_color = Color(0.592157, 0.298039, 0.109804, 1)
+theme_override_colors/font_pressed_color = Color(0.592157, 0.298039, 0.109804, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.592157, 0.298039, 0.109804, 1)
+theme_override_fonts/font = ExtResource("2_ej4f8")
+theme_override_font_sizes/font_size = 30
+theme_override_styles/normal = SubResource("StyleBoxFlat_gk4w1")
+theme_override_styles/pressed_mirrored = SubResource("StyleBoxFlat_gk4w1")
+theme_override_styles/hover = SubResource("StyleBoxFlat_oe1xi")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_5elrd")
+text = "Voltar
+"
+
+[node name="Mapa1FrontImage" type="Panel" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 185.0
+offset_top = 243.0
+offset_right = -713.0
+offset_bottom = -271.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_5elrd")
+
+[node name="Mapa2FrontImage" type="Panel" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 446.0
+offset_top = 243.0
+offset_right = -450.0
+offset_bottom = -271.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_ua66l")
+
+[node name="Mapa3FrontImage" type="Panel" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 711.0
+offset_top = 244.0
+offset_right = -187.0
+offset_bottom = -270.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_kuc3v")
+
+[connection signal="pressed" from="Panel/nivel/voltar_nivel_1" to="." method="_on_voltar_nivel_1_pressed"]
+[connection signal="pressed" from="Panel/nivel/nivel 1" to="." method="_on_voltar_treino_pressed"]
+[connection signal="pressed" from="Panel/nivel/nivel 2" to="." method="_on_voltar_treino_pressed"]
+[connection signal="pressed" from="Panel/nivel/nivel 3" to="." method="_on_voltar_treino_pressed"]
+[connection signal="pressed" from="VBoxContainer/Mapa 1" to="." method="_on_mapa_1_pressed"]
+[connection signal="pressed" from="VBoxContainer/Mapa 2" to="." method="_on_mapa_2_pressed"]
+[connection signal="pressed" from="VBoxContainer/Mapa 3" to="." method="_on_mapa_3_pressed"]
+[connection signal="pressed" from="Mapa1/voltar_nivel_1" to="." method="_on_voltar_nivel_1_pressed"]
+[connection signal="pressed" from="Mapa1/nivel 1" to="." method="_on_voltar_treino_pressed"]
+[connection signal="pressed" from="Mapa1/nivel 2" to="." method="_on_voltar_treino_pressed"]
+[connection signal="pressed" from="Mapa1/nivel 3" to="." method="_on_voltar_treino_pressed"]
+[connection signal="pressed" from="Mapa2/voltar_nivel_1" to="." method="_on_voltar_nivel_1_pressed"]
+[connection signal="pressed" from="Mapa2/nivel 1" to="." method="_on_voltar_treino_pressed"]
+[connection signal="pressed" from="Mapa2/nivel 2" to="." method="_on_voltar_treino_pressed"]
+[connection signal="pressed" from="Mapa2/nivel 3" to="." method="_on_voltar_treino_pressed"]
+[connection signal="pressed" from="Mapa 3/voltar_nivel_1" to="." method="_on_voltar_nivel_1_pressed"]
+[connection signal="pressed" from="Mapa 3/nivel 1" to="." method="_on_voltar_treino_pressed"]
+[connection signal="pressed" from="Mapa 3/nivel 2" to="." method="_on_voltar_treino_pressed"]
+[connection signal="pressed" from="Mapa 3/nivel 3" to="." method="_on_voltar_treino_pressed"]
+[connection signal="pressed" from="Voltar_menu" to="." method="_on_voltar_pressed"]
+[connection signal="pressed" from="Voltar_menu" to="." method="_on_voltar_menu_pressed"]

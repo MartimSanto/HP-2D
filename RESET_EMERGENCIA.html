@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🚨 Reset de Emergência - HP 2D</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Press Start 2P', 'Courier New', monospace;
+            background: linear-gradient(135deg, #2F1B14 0%, #654037 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            color: #FAF0E6;
+            padding: 20px;
+        }
+        
+        .container {
+            background: #FAF0E6;
+            border: 6px solid #2F1B14;
+            padding: 2rem;
+            max-width: 600px;
+            box-shadow: 12px 12px 0px rgba(47, 27, 20, 0.8);
+            color: #2F1B14;
+        }
+        
+        h1 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: #cc0000;
+            text-align: center;
+        }
+        
+        .warning {
+            background: #ffcccc;
+            border: 4px solid #cc0000;
+            padding: 1rem;
+            margin: 1rem 0;
+            font-size: 0.7rem;
+            line-height: 1.6;
+        }
+        
+        .info {
+            background: #e6f7ff;
+            border: 4px solid #1890ff;
+            padding: 1rem;
+            margin: 1rem 0;
+            font-size: 0.7rem;
+            line-height: 1.6;
+        }
+        
+        .btn {
+            display: block;
+            width: 100%;
+            padding: 1rem;
+            margin: 1rem 0;
+            font-family: 'Press Start 2P', monospace;
+            font-size: 0.8rem;
+            border: 4px solid #2F1B14;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-align: center;
+        }
+        
+        .btn-danger {
+            background: #cc0000;
+            color: white;
+        }
+        
+        .btn-danger:hover {
+            background: #ff0000;
+            transform: translate(-2px, -2px);
+            box-shadow: 4px 4px 0px #2F1B14;
+        }
+        
+        .btn-success {
+            background: #28a745;
+            color: white;
+        }
+        
+        .btn-success:hover {
+            background: #34d058;
+            transform: translate(-2px, -2px);
+            box-shadow: 4px 4px 0px #2F1B14;
+        }
+        
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+        
+        #log {
+            background: #2F1B14;
+            color: #00ff00;
+            padding: 1rem;
+            margin: 1rem 0;
+            font-size: 0.6rem;
+            height: 200px;
+            overflow-y: auto;
+            border: 4px solid #654037;
+            font-family: 'Courier New', monospace;
+            display: none;
+        }
+        
+        #log.show {
+            display: block;
+        }
+        
+        .log-line {
+            margin: 0.2rem 0;
+        }
+        
+        .step {
+            margin: 0.5rem 0;
+            font-size: 0.7rem;
+            line-height: 1.8;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🚨 RESET DE EMERGÊNCIA</h1>
+        
+        <div class="warning">
+            <strong>⚠️ ATENÇÃO:</strong><br><br>
+            Esta ferramenta vai LIMPAR TODAS as sessões e dados de login armazenados localmente.<br><br>
+            Use apenas se o site estiver com problemas de login ou painel admin aparecendo incorretamente.
+        </div>
+        
+        <div class="info">
+            <strong>ℹ️ O que este reset faz:</strong><br><br>
+            1. Limpa o localStorage do navegador<br>
+            2. Remove todas as sessões ativas<br>
+            3. Reseta o estado do admin<br>
+            4. Força reload da página<br><br>
+            <strong>NOTA:</strong> Suas contas NÃO serão apagadas da base de dados, apenas a sessão local será limpa.
+        </div>
+        
+        <button id="resetBtn" class="btn btn-danger" onclick="executeReset()">
+            🚨 EXECUTAR RESET AGORA
+        </button>
+        
+        <button id="backBtn" class="btn btn-success" onclick="goBack()">
+            ← VOLTAR AO JOGO
+        </button>
+        
+        <div id="log"></div>
+    </div>
+
+    <script>
+        const STORAGE_PREFIX = 'hoquei-2d-player';
+        const MIGRATION_FLAG_KEY = 'hoquei-2d-auth-migration-v2';
+        const PLAYER_SLOTS = ['player1', 'player2'];
+
+        function log(message, type = 'info') {
+            const logDiv = document.getElementById('log');
+            logDiv.classList.add('show');
+            const line = document.createElement('div');
+            line.className = 'log-line';
+            
+            const timestamp = new Date().toLocaleTimeString('pt-PT');
+            let icon = '•';
+            if (type === 'success') icon = '✅';
+            if (type === 'error') icon = '❌';
+            if (type === 'warning') icon = '⚠️';
+            
+            line.textContent = `[${timestamp}] ${icon} ${message}`;
+            logDiv.appendChild(line);
+            logDiv.scrollTop = logDiv.scrollHeight;
+        }
+
+        async function executeReset() {
+            const btn = document.getElementById('resetBtn');
+            const backBtn = document.getElementById('backBtn');
+            
+            if (!confirm('⚠️ Tem certeza que deseja executar o reset?\n\nEsta ação não pode ser desfeita!')) {
+                return;
+            }
+            
+            btn.disabled = true;
+            backBtn.disabled = true;
+            btn.textContent = '⏳ EXECUTANDO...';
+            
+            log('Iniciando reset de emergência...', 'warning');
+            
+            try {
+                // 1. Limpar localStorage
+                log('Limpando localStorage...', 'info');
+                const keysToRemove = [];
+                
+                // Coletar todas as chaves relacionadas
+                for (let i = 0; i < localStorage.length; i++) {
+                    const key = localStorage.key(i);
+                    if (key.includes('hoquei') || 
+                        key.includes('supabase') || 
+                        key.includes('player') ||
+                        key === MIGRATION_FLAG_KEY) {
+                        keysToRemove.push(key);
+                    }
+                }
+                
+                // Remover chaves
+                keysToRemove.forEach(key => {
+                    localStorage.removeItem(key);
+                    log(`Removido: ${key}`, 'info');
+                });
+                
+                // Limpar slots específicos
+                PLAYER_SLOTS.forEach(slot => {
+                    localStorage.removeItem(`${STORAGE_PREFIX}-${slot}`);
+                    localStorage.removeItem(`${STORAGE_PREFIX}-${slot}-supabase.auth.token`);
+                    log(`Slot ${slot} limpo`, 'success');
+                });
+                
+                // Limpar chave de migração
+                localStorage.removeItem(MIGRATION_FLAG_KEY);
+                log('Chave de migração removida', 'success');
+                
+                log('✅ localStorage limpo com sucesso!', 'success');
+                
+                // 2. Limpar sessionStorage também
+                log('Limpando sessionStorage...', 'info');
+                sessionStorage.clear();
+                log('✅ sessionStorage limpo!', 'success');
+                
+                // 3. Limpar cookies relacionados
+                log('Limpando cookies...', 'info');
+                document.cookie.split(";").forEach(function(c) { 
+                    document.cookie = c.replace(/^ +/, "").replace(/=.*/, "=;expires=" + new Date().toUTCString() + ";path=/"); 
+                });
+                log('✅ Cookies limpos!', 'success');
+                
+                log('', 'info');
+                log('🎉 RESET COMPLETO COM SUCESSO!', 'success');
+                log('', 'info');
+                log('Redirecionando para o jogo em 3 segundos...', 'warning');
+                
+                btn.textContent = '✅ RESET COMPLETO!';
+                
+                setTimeout(() => {
+                    window.location.href = './Hoquei 2D.html';
+                }, 3000);
+                
+            } catch (error) {
+                log('ERRO: ' + error.message, 'error');
+                btn.disabled = false;
+                backBtn.disabled = false;
+                btn.textContent = '🚨 EXECUTAR RESET AGORA';
+                alert('❌ Erro ao executar reset: ' + error.message);
+            }
+        }
+        
+        function goBack() {
+            window.location.href = './Hoquei 2D.html';
+        }
+        
+        // Log inicial
+        log('Sistema de reset carregado', 'success');
+        log('Pronto para executar reset de emergência', 'info');
+    </script>
+</body>
+</html>

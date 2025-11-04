@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="StatusData" load_steps=2 format=3 uid="uid://dauxklsmot80j"]
+
+[ext_resource type="Script" uid="uid://dsq1q64h517lr" path="res://Scripts/Resources/PersonagemData.gd" id="1_6l626"]
+
+[resource]
+script = ExtResource("1_6l626")
+Name = "EQUILIBRADO"
+maxima_forca_stickada = 1.3
+max_stamina = 120.0
+stamina_drain_rate = 30.0
+stamina_regen_rate = 10.0
+velocidade_base = 420.0
+velocidade_corrida = 620.0
+metadata/_custom_type_script = "uid://dsq1q64h517lr"

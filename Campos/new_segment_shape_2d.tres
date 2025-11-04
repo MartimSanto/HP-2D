@@ -1,0 +1,5 @@
+[gd_resource type="SegmentShape2D" format=3 uid="uid://dc26wi12pxtgm"]
+
+[resource]
+a = Vector2(-1030, 215)
+b = Vector2(-1030, 2)

@@ -1,0 +1,21 @@
+[gd_scene load_steps=4 format=3 uid="uid://ch82ai4rmxiky"]
+
+[ext_resource type="Script" uid="uid://cj0hgjic340e3" path="res://guarda_redes.gd" id="1_yq3vx"]
+[ext_resource type="Texture2D" uid="uid://dwekhv72wcrco" path="res://Campos/luvas vermelhas (1).png" id="2_n6tsv"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_n6tsv"]
+size = Vector2(39, 66.0005)
+
+[node name="GuardaRedesDireito" type="StaticBody2D"]
+disable_mode = 1
+collision_layer = 2
+script = ExtResource("1_yq3vx")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+rotation = -1.57079
+texture = ExtResource("2_n6tsv")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(4.5, 0)
+scale = Vector2(1, 0.878781)
+shape = SubResource("RectangleShape2D_n6tsv")

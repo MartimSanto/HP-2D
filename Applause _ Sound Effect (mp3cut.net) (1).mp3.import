@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://djex4x4ss56aw"
+path="res://.godot/imported/Applause _ Sound Effect (mp3cut.net) (1).mp3-41f5aa1d012dde0dd6002511cf9b2d1e.mp3str"
+
+[deps]
+
+source_file="res://Applause _ Sound Effect (mp3cut.net) (1).mp3"
+dest_files=["res://.godot/imported/Applause _ Sound Effect (mp3cut.net) (1).mp3-41f5aa1d012dde0dd6002511cf9b2d1e.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

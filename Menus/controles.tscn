@@ -1,0 +1,282 @@
+[gd_scene load_steps=9 format=3 uid="uid://bjf5v8707qjmt"]
+
+[ext_resource type="Script" uid="uid://b84y6nr11etlm" path="res://Menus/controles.gd" id="1_opsdc"]
+[ext_resource type="Texture2D" uid="uid://c5vh775qnp3h7" path="res://Campos/campo de hoquei.png" id="2_1f4ga"]
+[ext_resource type="FontFile" uid="uid://bvitrykaosawj" path="res://Menus/04B_30__.TTF" id="3_023kf"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_rstt6"]
+texture = ExtResource("2_1f4ga")
+modulate_color = Color(0.454524, 0.454524, 0.454524, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wplcm"]
+bg_color = Color(0.889926, 0.708753, 0.573452, 1)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+shadow_size = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rstt6"]
+bg_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+shadow_size = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_34qsr"]
+bg_color = Color(1, 1, 1, 0.741176)
+border_color = Color(0, 0, 0, 1)
+border_blend = true
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="Theme" id="Theme_wplcm"]
+LineEdit/styles/focus = SubResource("StyleBoxFlat_34qsr")
+LineEdit/styles/normal = SubResource("StyleBoxFlat_34qsr")
+
+[node name="Controles" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_opsdc")
+
+[node name="Painel Hoquei" type="Panel" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 2.0
+offset_bottom = 2.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_rstt6")
+
+[node name="Controles" type="Label" parent="Painel Hoquei"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -293.0
+offset_top = 83.0
+offset_right = 331.0
+offset_bottom = 167.0
+grow_horizontal = 2
+theme_override_colors/font_shadow_color = Color(0.821195, 0.45784, 0.172879, 1)
+theme_override_constants/shadow_offset_x = 10
+theme_override_fonts/font = ExtResource("3_023kf")
+theme_override_font_sizes/font_size = 61
+text = "Controles"
+horizontal_alignment = 1
+
+[node name="Fundo Transparente" type="Panel" parent="Painel Hoquei"]
+layout_mode = 0
+offset_left = 181.0
+offset_top = 167.0
+offset_right = 975.0
+offset_bottom = 557.0
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Painel Hoquei/Fundo Transparente"]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 47.0
+grow_horizontal = 2
+
+[node name="1 Jogador" type="Label" parent="Painel Hoquei/Fundo Transparente/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 2
+theme_override_fonts/font = ExtResource("3_023kf")
+theme_override_font_sizes/font_size = 35
+text = "1º Jogador"
+
+[node name="2 Jogador" type="Label" parent="Painel Hoquei/Fundo Transparente/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 8
+theme_override_fonts/font = ExtResource("3_023kf")
+theme_override_font_sizes/font_size = 35
+text = "2º Jogador"
+
+[node name="Voltar" type="Button" parent="Painel Hoquei/Fundo Transparente"]
+layout_mode = 0
+offset_left = 312.0
+offset_top = 343.0
+offset_right = 480.0
+offset_bottom = 374.0
+size_flags_vertical = 2
+theme_override_colors/font_hover_pressed_color = Color(0.592157, 0.298039, 0.109804, 1)
+theme_override_colors/font_color = Color(0.592428, 0.296089, 0.108924, 1)
+theme_override_colors/font_focus_color = Color(0.592157, 0.298039, 0.109804, 1)
+theme_override_colors/font_pressed_color = Color(0.592157, 0.298039, 0.109804, 1)
+theme_override_fonts/font = ExtResource("3_023kf")
+theme_override_font_sizes/font_size = 30
+theme_override_styles/hover = SubResource("StyleBoxFlat_wplcm")
+theme_override_styles/pressed_mirrored = SubResource("StyleBoxFlat_rstt6")
+theme_override_styles/normal = SubResource("StyleBoxFlat_rstt6")
+text = "Voltar
+"
+
+[node name="Teclas 1ª Jogador" type="VBoxContainer" parent="."]
+layout_mode = 0
+offset_left = 380.0
+offset_top = 241.0
+offset_right = 468.0
+offset_bottom = 545.0
+theme_override_constants/separation = 23
+
+[node name="cima" type="LineEdit" parent="Teclas 1ª Jogador"]
+layout_mode = 2
+theme = SubResource("Theme_wplcm")
+theme_override_font_sizes/font_size = 20
+
+[node name="baixo" type="LineEdit" parent="Teclas 1ª Jogador"]
+layout_mode = 2
+theme = SubResource("Theme_wplcm")
+theme_override_font_sizes/font_size = 20
+
+[node name="esquerda" type="LineEdit" parent="Teclas 1ª Jogador"]
+layout_mode = 2
+theme = SubResource("Theme_wplcm")
+theme_override_font_sizes/font_size = 20
+
+[node name="direita" type="LineEdit" parent="Teclas 1ª Jogador"]
+layout_mode = 2
+theme = SubResource("Theme_wplcm")
+theme_override_font_sizes/font_size = 20
+
+[node name="rematar" type="LineEdit" parent="Teclas 1ª Jogador"]
+layout_mode = 2
+theme = SubResource("Theme_wplcm")
+theme_override_font_sizes/font_size = 20
+
+[node name="cortar" type="LineEdit" parent="Teclas 1ª Jogador"]
+layout_mode = 2
+theme = SubResource("Theme_wplcm")
+theme_override_font_sizes/font_size = 20
+
+[node name="Nomes 1º Jogador" type="VBoxContainer" parent="."]
+layout_mode = 2
+offset_left = 198.0
+offset_top = 242.0
+offset_right = 387.0
+offset_bottom = 528.0
+theme_override_constants/separation = 26
+
+[node name="1 cima" type="Label" parent="Nomes 1º Jogador"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 25
+text = "Cima "
+
+[node name="1 baixo" type="Label" parent="Nomes 1º Jogador"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 25
+text = "Baixo "
+
+[node name="1 esquerda" type="Label" parent="Nomes 1º Jogador"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 25
+text = "Esquerda "
+
+[node name="1 direita" type="Label" parent="Nomes 1º Jogador"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_023kf")
+theme_override_font_sizes/font_size = 25
+text = "Direita"
+
+[node name="1 rematar" type="Label" parent="Nomes 1º Jogador"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_023kf")
+theme_override_font_sizes/font_size = 25
+text = "Rematar"
+
+[node name="1 cortar" type="Label" parent="Nomes 1º Jogador"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_023kf")
+theme_override_font_sizes/font_size = 25
+text = "Cortar"
+
+[node name="Nomes 2º Jogador" type="VBoxContainer" parent="."]
+layout_mode = 0
+offset_left = 686.0
+offset_top = 239.0
+offset_right = 875.0
+offset_bottom = 525.0
+theme_override_constants/separation = 26
+
+[node name="1 cima" type="Label" parent="Nomes 2º Jogador"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 25
+text = "Cima "
+
+[node name="1 baixo" type="Label" parent="Nomes 2º Jogador"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 25
+text = "Baixo "
+
+[node name="1 esquerda" type="Label" parent="Nomes 2º Jogador"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 25
+text = "Esquerda "
+
+[node name="1 direita" type="Label" parent="Nomes 2º Jogador"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_023kf")
+theme_override_font_sizes/font_size = 25
+text = "Direita"
+
+[node name="1 rematar" type="Label" parent="Nomes 2º Jogador"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_023kf")
+theme_override_font_sizes/font_size = 25
+text = "Rematar"
+
+[node name="1 cortar" type="Label" parent="Nomes 2º Jogador"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_023kf")
+theme_override_font_sizes/font_size = 25
+text = "Cortar"
+
+[node name="Teclas 2ª Jogador" type="VBoxContainer" parent="."]
+layout_mode = 2
+offset_left = 869.0
+offset_top = 238.0
+offset_right = 957.0
+offset_bottom = 527.0
+theme_override_constants/separation = 23
+
+[node name="cima 2" type="LineEdit" parent="Teclas 2ª Jogador"]
+layout_mode = 2
+theme = SubResource("Theme_wplcm")
+theme_override_font_sizes/font_size = 20
+
+[node name="baixo 2" type="LineEdit" parent="Teclas 2ª Jogador"]
+layout_mode = 2
+theme = SubResource("Theme_wplcm")
+theme_override_font_sizes/font_size = 20
+
+[node name="esquerda 2" type="LineEdit" parent="Teclas 2ª Jogador"]
+layout_mode = 2
+theme = SubResource("Theme_wplcm")
+theme_override_font_sizes/font_size = 20
+
+[node name="direita 2" type="LineEdit" parent="Teclas 2ª Jogador"]
+layout_mode = 2
+theme = SubResource("Theme_wplcm")
+theme_override_font_sizes/font_size = 20
+
+[node name="rematar 2" type="LineEdit" parent="Teclas 2ª Jogador"]
+layout_mode = 2
+theme = SubResource("Theme_wplcm")
+theme_override_font_sizes/font_size = 20
+
+[node name="cortar 2" type="LineEdit" parent="Teclas 2ª Jogador"]
+layout_mode = 2
+theme = SubResource("Theme_wplcm")
+theme_override_font_sizes/font_size = 20
+
+[connection signal="pressed" from="Painel Hoquei/Fundo Transparente/Voltar" to="." method="_on_voltar_pressed"]

@@ -1,0 +1,4 @@
+[gd_scene format=3 uid="uid://b07ot405sw0ed"]
+
+[node name="Camera2D" type="Camera2D"]
+process_mode = 3

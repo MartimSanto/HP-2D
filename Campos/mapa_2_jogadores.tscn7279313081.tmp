@@ -1,0 +1,97 @@
+[gd_scene load_steps=12 format=3 uid="uid://cm2wvnrca0n1t"]
+
+[ext_resource type="Script" uid="uid://b2morv7fbs52n" path="res://Campos/mapa_2_jogadores.gd" id="1_uk28i"]
+[ext_resource type="Texture2D" uid="uid://c5vh775qnp3h7" path="res://Campos/campo de hoquei.png" id="2_svty4"]
+[ext_resource type="Shape2D" uid="uid://dc26wi12pxtgm" path="res://Campos/new_segment_shape_2d.tres" id="3_ncl07"]
+[ext_resource type="PackedScene" uid="uid://d2xh7suk7h7en" path="res://Menus/menu_de_pausa.tscn" id="4_m7q6u"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_xus1p"]
+radius = 14.4874
+height = 59.5896
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_7a11d"]
+radius = 8.20044
+height = 59.5894
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1ybji"]
+size = Vector2(1152.7, 4.37375)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8cyrg"]
+size = Vector2(4.10014, 517.172)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_kbrcs"]
+size = Vector2(3.55276, 514.438)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xuhhv"]
+size = Vector2(1134.94, 3.82685)
+
+[sub_resource type="SegmentShape2D" id="SegmentShape2D_7vovv"]
+a = Vector2(2132.82, 234.669)
+b = Vector2(2131, 428)
+
+[node name="Mapa_2_Jogadores" type="Node2D"]
+script = ExtResource("1_uk28i")
+
+[node name="pos_bola" type="Marker2D" parent="."]
+position = Vector2(481, 313)
+
+[node name="pos_jogador1" type="Marker2D" parent="."]
+position = Vector2(-652, 305)
+rotation = 3.14159
+
+[node name="pos_jogador2" type="Marker2D" parent="."]
+position = Vector2(1612, 301)
+
+[node name="campo" type="Sprite2D" parent="."]
+position = Vector2(487, 354)
+scale = Vector2(3.65836, 3.65836)
+texture = ExtResource("2_svty4")
+
+[node name="balizas" type="StaticBody2D" parent="campo"]
+
+[node name="baliza esquerda" type="CollisionShape2D" parent="campo/balizas"]
+position = Vector2(-448.288, -11.7539)
+shape = SubResource("CapsuleShape2D_xus1p")
+
+[node name="baliza direita" type="CollisionShape2D" parent="campo/balizas"]
+position = Vector2(454.849, -13.1206)
+shape = SubResource("CapsuleShape2D_7a11d")
+
+[node name="tabelas" type="StaticBody2D" parent="campo"]
+
+[node name="tabela superior" type="CollisionShape2D" parent="campo/tabelas"]
+position = Vector2(-6.97038, -228.791)
+shape = SubResource("RectangleShape2D_1ybji")
+
+[node name="tabela esquerda" type="CollisionShape2D" parent="campo/tabelas"]
+position = Vector2(-539.723, -7.65369)
+shape = SubResource("RectangleShape2D_8cyrg")
+
+[node name="tabela direita" type="CollisionShape2D" parent="campo/tabelas"]
+position = Vector2(538.629, -0.273338)
+shape = SubResource("RectangleShape2D_kbrcs")
+
+[node name="tabela inferior" type="CollisionShape2D" parent="campo/tabelas"]
+position = Vector2(9.02051, 227.971)
+shape = SubResource("RectangleShape2D_xuhhv")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+
+[node name="baliza Esquerda" type="Area2D" parent="."]
+disable_mode = 1
+
+[node name="colisao esquerda" type="CollisionShape2D" parent="baliza Esquerda"]
+position = Vector2(-57, 196)
+shape = ExtResource("3_ncl07")
+
+[node name="baliza Direita" type="Area2D" parent="."]
+
+[node name="colisao direita" type="CollisionShape2D" parent="baliza Direita"]
+position = Vector2(3366, -82)
+scale = Vector2(-0.609991, 1.19317)
+shape = SubResource("SegmentShape2D_7vovv")
+
+[node name="Menu de Pausa" parent="." instance=ExtResource("4_m7q6u")]
+
+[connection signal="area_entered" from="baliza Esquerda" to="." method="_on_baliza_esquerda_area_entered"]
+[connection signal="area_entered" from="baliza Direita" to="." method="_on_baliza_direita_area_entered"]

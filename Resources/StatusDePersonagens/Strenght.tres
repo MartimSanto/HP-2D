@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="StatusData" load_steps=2 format=3 uid="uid://blsc2051dw333"]
+
+[ext_resource type="Script" uid="uid://dsq1q64h517lr" path="res://Scripts/Resources/PersonagemData.gd" id="1_q7tyk"]
+
+[resource]
+script = ExtResource("1_q7tyk")
+Name = "FORTE"
+forca_stickada = 1.1
+maxima_forca_stickada = 1.65
+max_stamina = 80.0
+stamina_drain_rate = 40.0
+stamina_regen_time = 11.0
+stamina_regen_rate = 10.0
+velocidade_corrida = 660.0
+metadata/_custom_type_script = "uid://dsq1q64h517lr"

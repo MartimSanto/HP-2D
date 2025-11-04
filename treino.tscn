@@ -1,0 +1,340 @@
+[gd_scene load_steps=26 format=3 uid="uid://dypg4a0g6xsrx"]
+
+[ext_resource type="Script" uid="uid://bro0of6j5t5nf" path="res://treino.gd" id="1_7eydt"]
+[ext_resource type="PackedScene" uid="uid://b07ot405sw0ed" path="res://Scenes/UI/FollowCamera.tscn" id="1_8180v"]
+[ext_resource type="Script" uid="uid://bf5goqhly0vfn" path="res://Scripts/Ui/follow_camera.gd" id="2_7eydt"]
+[ext_resource type="AudioStream" uid="uid://d3udmmrw73suk" path="res://bola a tocar na tabela.mp3" id="4_40s22"]
+[ext_resource type="Texture2D" uid="uid://c5vh775qnp3h7" path="res://Campos/campo de hoquei.png" id="5_yroif"]
+[ext_resource type="Texture2D" uid="uid://b71rxwp1k5hj3" path="res://Campos/placar.png" id="6_ynagx"]
+[ext_resource type="AudioStream" uid="uid://djex4x4ss56aw" path="res://Applause _ Sound Effect (mp3cut.net) (1).mp3" id="7_woonw"]
+[ext_resource type="AudioStream" uid="uid://dr5pclcf6xs36" path="res://Som de Apito de Juiz de Jogo  - Efeito Sonoro.mp3" id="8_eu5xu"]
+[ext_resource type="Shape2D" uid="uid://dc26wi12pxtgm" path="res://Campos/new_segment_shape_2d.tres" id="9_bcitd"]
+[ext_resource type="PackedScene" uid="uid://d2xh7suk7h7en" path="res://Menus/menu_de_pausa.tscn" id="10_1ql52"]
+[ext_resource type="PackedScene" uid="uid://djokjlc6olkmh" path="res://guarda_redes_esquerdo.tscn" id="11_2k5n3"]
+[ext_resource type="PackedScene" uid="uid://ch82ai4rmxiky" path="res://guarda_redes.tscn" id="12_ey360"]
+[ext_resource type="PackedScene" uid="uid://dbsq2mfhhdt16" path="res://Scenes/UI/game_ui.tscn" id="13_dd2j1"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_fwfxw"]
+radius = 5.19357
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_nxgwe"]
+height = 57.9495
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_jrq1y"]
+radius = 3.00687
+height = 39.3619
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_nn04k"]
+size = Vector2(25.4209, 517.172)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_373da"]
+size = Vector2(32.5281, 513.345)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_t52os"]
+size = Vector2(1147.64, 29.7949)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_n6pn6"]
+radius = 5.20073
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_graca"]
+radius = 5.22227
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_v4p0r"]
+radius = 9.84048
+height = 57.9496
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_dpfmh"]
+radius = 3.00681
+height = 39.362
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_yqhgw"]
+size = Vector2(1139.58, 24.8745)
+
+[sub_resource type="SegmentShape2D" id="SegmentShape2D_8es81"]
+a = Vector2(2136.1, 253.107)
+b = Vector2(2136.1, 402.29)
+
+[node name="treino" type="Node2D"]
+script = ExtResource("1_7eydt")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+offset_left = -6883.0
+offset_top = -4312.0
+offset_right = 7803.0
+offset_bottom = 5327.0
+color = Color(0.537255, 0.2, 0.0156863, 1)
+
+[node name="FollowCamera" parent="." instance=ExtResource("1_8180v")]
+script = ExtResource("2_7eydt")
+
+[node name="pos_bola" type="Marker2D" parent="."]
+position = Vector2(481, 313)
+
+[node name="pos_jogador1" type="Marker2D" parent="."]
+position = Vector2(-652, 305)
+rotation = 3.14159
+
+[node name="pos_jogador2" type="Marker2D" parent="."]
+position = Vector2(1612, 301)
+
+[node name="bola a bater na tabela" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("4_40s22")
+
+[node name="campo" type="Sprite2D" parent="."]
+position = Vector2(487, 354)
+scale = Vector2(3.65836, 3.65836)
+texture = ExtResource("5_yroif")
+
+[node name="baliza esquerda" type="StaticBody2D" parent="campo"]
+
+[node name="poste direita cima" type="CollisionShape2D" parent="campo/baliza esquerda"]
+position = Vector2(432.434, -42.3687)
+shape = SubResource("CircleShape2D_fwfxw")
+
+[node name="poste direita baixo" type="CollisionShape2D" parent="campo/baliza esquerda"]
+position = Vector2(432.434, 18.3142)
+shape = SubResource("CircleShape2D_fwfxw")
+
+[node name="poste esquerda cima" type="CollisionShape2D" parent="campo/baliza esquerda"]
+position = Vector2(-432.434, -42.3687)
+shape = SubResource("CircleShape2D_fwfxw")
+
+[node name="poste esquerda baixo" type="CollisionShape2D" parent="campo/baliza esquerda"]
+position = Vector2(-432.434, 18.3142)
+shape = SubResource("CircleShape2D_fwfxw")
+
+[node name="rede baliza direita" type="CollisionShape2D" parent="campo/baliza esquerda"]
+position = Vector2(442.821, -12.3006)
+scale = Vector2(0.999999, 0.999999)
+shape = SubResource("CapsuleShape2D_nxgwe")
+
+[node name="rede baliza esquerda" type="CollisionShape2D" parent="campo/baliza esquerda"]
+position = Vector2(-442.275, -12.0272)
+shape = SubResource("CapsuleShape2D_nxgwe")
+
+[node name="rede baliza direita2" type="CollisionShape2D" parent="campo/baliza esquerda"]
+position = Vector2(454.302, -11.7539)
+scale = Vector2(0.999999, 0.999999)
+shape = SubResource("CapsuleShape2D_jrq1y")
+
+[node name="rede baliza esquerda2" type="CollisionShape2D" parent="campo/baliza esquerda"]
+position = Vector2(-455.395, -12.0272)
+scale = Vector2(0.999999, 0.999999)
+shape = SubResource("CapsuleShape2D_jrq1y")
+
+[node name="baliza direita" type="StaticBody2D" parent="campo"]
+
+[node name="static esquerda" type="StaticBody2D" parent="campo"]
+position = Vector2(-539.723, -7.65369)
+
+[node name="tabela esquerda" type="CollisionShape2D" parent="campo/static esquerda"]
+position = Vector2(-10.6604, -9.15527e-05)
+shape = SubResource("RectangleShape2D_nn04k")
+
+[node name="static direita" type="StaticBody2D" parent="campo"]
+position = Vector2(538.629, -0.273338)
+
+[node name="tabela direita" type="CollisionShape2D" parent="campo/static direita"]
+position = Vector2(14.4877, 0.546638)
+shape = SubResource("RectangleShape2D_373da")
+
+[node name="static superior" type="StaticBody2D" parent="campo"]
+collision_mask = 0
+
+[node name="tabela superior" type="CollisionShape2D" parent="campo/static superior"]
+position = Vector2(-6.96976, -241.502)
+shape = SubResource("RectangleShape2D_t52os")
+
+[node name="static inferior" type="StaticBody2D" parent="campo"]
+position = Vector2(9.0204315, 227.971)
+scale = Vector2(0.99999994, 0.99999994)
+
+[node name="colisao poste cima direita" type="CollisionShape2D" parent="campo/static inferior"]
+position = Vector2(423.414, -270.34)
+shape = SubResource("CircleShape2D_n6pn6")
+
+[node name="colisao poste baixo direita" type="CollisionShape2D" parent="campo/static inferior"]
+position = Vector2(423.414, -209.657)
+shape = SubResource("CircleShape2D_graca")
+
+[node name="colisao poste cima esquerda" type="CollisionShape2D" parent="campo/static inferior"]
+position = Vector2(-441.455, -270.34)
+shape = SubResource("CircleShape2D_n6pn6")
+
+[node name="colisao poste baixo esquerda" type="CollisionShape2D" parent="campo/static inferior"]
+position = Vector2(-441.455, -209.657)
+shape = SubResource("CircleShape2D_graca")
+
+[node name="rede colisao direita" type="CollisionShape2D" parent="campo/static inferior"]
+position = Vector2(433.801, -240.272)
+scale = Vector2(0.999999, 0.999999)
+shape = SubResource("CapsuleShape2D_v4p0r")
+
+[node name="rede colisao esquerda" type="CollisionShape2D" parent="campo/static inferior"]
+position = Vector2(-451.295, -239.998)
+scale = Vector2(0.999999, 0.999999)
+shape = SubResource("CapsuleShape2D_v4p0r")
+
+[node name="rede colisao esquerda2" type="CollisionShape2D" parent="campo/static inferior"]
+position = Vector2(-464.416, -239.998)
+scale = Vector2(0.999998, 0.999998)
+shape = SubResource("CapsuleShape2D_dpfmh")
+
+[node name="rede colisao direita2" type="CollisionShape2D" parent="campo/static inferior"]
+position = Vector2(445.281, -239.725)
+scale = Vector2(0.999997, 0.999997)
+shape = SubResource("CapsuleShape2D_dpfmh")
+
+[node name="tabela inferior" type="CollisionShape2D" parent="campo/static inferior"]
+position = Vector2(-2.32214, 10.5238)
+shape = SubResource("RectangleShape2D_yqhgw")
+
+[node name="Placar" type="Sprite2D" parent="."]
+position = Vector2(511, -663)
+scale = Vector2(6.48438, 6.28125)
+texture = ExtResource("6_ynagx")
+
+[node name="Casa" type="Label" parent="."]
+offset_left = 268.0
+offset_top = -807.0
+offset_right = 323.0
+offset_bottom = -790.0
+scale = Vector2(2, 2)
+theme_override_colors/font_color = Color(0.849292, 0.617518, 0, 1)
+text = "Casa"
+
+[node name="Fora" type="Label" parent="."]
+offset_left = 602.0
+offset_top = -807.0
+offset_right = 671.0
+offset_bottom = -782.0
+scale = Vector2(2, 2)
+theme_override_colors/font_color = Color(0.85098, 0.615686, 0, 1)
+text = "Fora"
+
+[node name="golo" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("7_woonw")
+
+[node name="Apito" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("8_eu5xu")
+volume_db = -15.0
+
+[node name="placar_UI" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -76.0
+offset_top = -612.0
+offset_right = 224.0
+offset_bottom = -490.0
+grow_horizontal = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="placar_UI"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 361.0
+offset_top = -303.0
+offset_right = 145.0
+offset_bottom = -326.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(5, 5)
+
+[node name="Label_Esquerda" type="Label" parent="placar_UI/HBoxContainer"]
+layout_mode = 2
+text = "0"
+
+[node name="Label_Tempo" type="Label" parent="placar_UI/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 6
+theme_override_font_sizes/font_size = 7
+text = "2:00"
+
+[node name="Label_Direita" type="Label" parent="placar_UI/HBoxContainer"]
+layout_mode = 2
+text = "0"
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+
+[node name="baliza Esquerda" type="Area2D" parent="."]
+disable_mode = 1
+
+[node name="colisao esquerda" type="CollisionShape2D" parent="baliza Esquerda"]
+position = Vector2(-57, 196)
+shape = ExtResource("9_bcitd")
+
+[node name="baliza Direita" type="Area2D" parent="."]
+
+[node name="colisao direita" type="CollisionShape2D" parent="baliza Direita"]
+position = Vector2(3366, -82)
+scale = Vector2(-0.609991, 1.19317)
+shape = SubResource("SegmentShape2D_8es81")
+
+[node name="Menu de Pausa" parent="." instance=ExtResource("10_1ql52")]
+
+[node name="GoloLabel" type="Label" parent="."]
+modulate = Color(0, 0, 0, 0)
+offset_left = 96.0
+offset_top = -205.0
+offset_right = 978.0
+offset_bottom = -104.0
+scale = Vector2(1e-05, 1e-05)
+pivot_offset = Vector2(415, 50)
+theme_override_font_sizes/font_size = 100
+text = "Golooooooo!"
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+process_mode = 3
+
+[node name="Label" type="Label" parent="CanvasLayer"]
+process_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -71.0
+offset_top = -108.0
+offset_right = 117.0
+offset_bottom = 93.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 200
+text = "9"
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer/Label"]
+show_behind_parent = true
+layout_mode = 0
+offset_left = 17191.0
+offset_top = -1615.9995
+offset_right = 10017204.0
+offset_bottom = -1575.9995
+scale = Vector2(10000, 10000)
+color = Color(0, 0, 0, 0.337255)
+
+[node name="ColorRect2" type="ColorRect" parent="CanvasLayer/Label"]
+show_behind_parent = true
+layout_mode = 0
+offset_left = 21707.0
+offset_top = -559.001
+offset_right = 10021717.0
+offset_bottom = -519.001
+scale = Vector2(8262.926, 22384.908)
+color = Color(0, 0, 0, 0.337255)
+
+[node name="GuardaRedesEsquerdo" parent="." instance=ExtResource("11_2k5n3")]
+position = Vector2(-1051, 400)
+collision_layer = 119
+collision_mask = 119
+
+[node name="GuardaRedesDireito" parent="." instance=ExtResource("12_ey360")]
+position = Vector2(2025, 410)
+rotation = 6.28319
+collision_layer = 119
+collision_mask = 119
+
+[node name="GameUI" parent="." instance=ExtResource("13_dd2j1")]

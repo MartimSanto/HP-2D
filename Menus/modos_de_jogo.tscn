@@ -1,0 +1,129 @@
+[gd_scene load_steps=7 format=3 uid="uid://v70j7bak8ajv"]
+
+[ext_resource type="Script" uid="uid://be3v0g4q0u5dt" path="res://Menus/modos_de_jogo.gd" id="1_a134f"]
+[ext_resource type="Texture2D" uid="uid://c5vh775qnp3h7" path="res://Campos/campo de hoquei.png" id="2_ohrdc"]
+[ext_resource type="FontFile" uid="uid://bvitrykaosawj" path="res://Menus/04B_30__.TTF" id="3_o3emt"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_l5nfr"]
+texture = ExtResource("2_ohrdc")
+modulate_color = Color(0.454524, 0.454524, 0.454524, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_gk4w1"]
+bg_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+shadow_size = 1
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_oe1xi"]
+bg_color = Color(0.889926, 0.708753, 0.573452, 1)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+shadow_size = 5
+
+[node name="modos de jogo" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_a134f")
+
+[node name="Panel" type="Panel" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_l5nfr")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -183.0
+offset_top = -106.0
+offset_right = 188.0
+offset_bottom = 133.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 8
+
+[node name="1_vs_1" type="Button" parent="VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(0.592428, 0.296089, 0.108924, 1)
+theme_override_colors/font_focus_color = Color(0.592157, 0.298039, 0.109804, 1)
+theme_override_colors/font_pressed_color = Color(0.592157, 0.298039, 0.109804, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.592157, 0.298039, 0.109804, 1)
+theme_override_fonts/font = ExtResource("3_o3emt")
+theme_override_font_sizes/font_size = 30
+theme_override_styles/normal = SubResource("StyleBoxFlat_gk4w1")
+theme_override_styles/pressed_mirrored = SubResource("StyleBoxFlat_gk4w1")
+theme_override_styles/hover = SubResource("StyleBoxFlat_oe1xi")
+text = "1 VS 1
+"
+
+[node name="treino" type="Button" parent="VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(0.592428, 0.296089, 0.108924, 1)
+theme_override_colors/font_focus_color = Color(0.592157, 0.298039, 0.109804, 1)
+theme_override_colors/font_pressed_color = Color(0.592157, 0.298039, 0.109804, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.592157, 0.298039, 0.109804, 1)
+theme_override_fonts/font = ExtResource("3_o3emt")
+theme_override_font_sizes/font_size = 30
+theme_override_styles/normal = SubResource("StyleBoxFlat_gk4w1")
+theme_override_styles/pressed_mirrored = SubResource("StyleBoxFlat_gk4w1")
+theme_override_styles/hover = SubResource("StyleBoxFlat_oe1xi")
+text = "TREINO
+"
+
+[node name="Voltar" type="Button" parent="VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(0.592428, 0.296089, 0.108924, 1)
+theme_override_colors/font_focus_color = Color(0.592157, 0.298039, 0.109804, 1)
+theme_override_colors/font_pressed_color = Color(0.592157, 0.298039, 0.109804, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.592157, 0.298039, 0.109804, 1)
+theme_override_fonts/font = ExtResource("3_o3emt")
+theme_override_font_sizes/font_size = 30
+theme_override_styles/normal = SubResource("StyleBoxFlat_gk4w1")
+theme_override_styles/pressed_mirrored = SubResource("StyleBoxFlat_gk4w1")
+theme_override_styles/hover = SubResource("StyleBoxFlat_oe1xi")
+text = "VOLTAR
+"
+
+[node name="Label" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -366.0
+offset_top = -196.0
+offset_right = 369.0
+offset_bottom = -112.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_shadow_color = Color(0.821195, 0.45784, 0.172879, 1)
+theme_override_constants/shadow_offset_x = 5
+theme_override_fonts/font = ExtResource("3_o3emt")
+theme_override_font_sizes/font_size = 38
+text = "Escolha um Modo de Jogo"
+horizontal_alignment = 1
+
+[connection signal="pressed" from="VBoxContainer/1_vs_1" to="." method="_on__jogadores_pressed"]
+[connection signal="pressed" from="VBoxContainer/treino" to="." method="_on_treino_pressed"]
+[connection signal="pressed" from="VBoxContainer/Voltar" to="." method="_on_voltar2_pressed"]
+[connection signal="pressed" from="VBoxContainer/Voltar" to="." method="_on_voltar1_pressed"]
+[connection signal="pressed" from="VBoxContainer/Voltar" to="." method="_on_voltar_pressed"]

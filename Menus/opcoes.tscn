@@ -1,0 +1,126 @@
+[gd_scene load_steps=7 format=3 uid="uid://d33sebsj5juxn"]
+
+[ext_resource type="Texture2D" uid="uid://c5vh775qnp3h7" path="res://Campos/campo de hoquei.png" id="1_3oex1"]
+[ext_resource type="Script" uid="uid://d0f6hruyoxxu4" path="res://Menus/opcoes.gd" id="1_5ipnt"]
+[ext_resource type="FontFile" uid="uid://bvitrykaosawj" path="res://Menus/04B_30__.TTF" id="2_5ipnt"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_crurm"]
+texture = ExtResource("1_3oex1")
+modulate_color = Color(0.454524, 0.454524, 0.454524, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_sswwn"]
+bg_color = Color(0.889926, 0.708753, 0.573452, 1)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+shadow_size = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_kd01o"]
+bg_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+shadow_size = 5
+
+[node name="Opcoes" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_5ipnt")
+
+[node name="Panel" type="Panel" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 2.0
+offset_bottom = 2.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_crurm")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.494792
+anchor_top = 0.5
+anchor_right = 0.505208
+anchor_bottom = 0.5
+offset_left = -229.0
+offset_top = -120.0
+offset_right = 252.0
+offset_bottom = 79.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 20
+
+[node name="Controles" type="Button" parent="VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 15
+size_flags_vertical = 15
+theme_override_colors/font_hover_pressed_color = Color(0.592157, 0.298039, 0.109804, 1)
+theme_override_colors/font_color = Color(0.592428, 0.296089, 0.108924, 1)
+theme_override_colors/font_focus_color = Color(0.592157, 0.298039, 0.109804, 1)
+theme_override_colors/font_pressed_color = Color(0.592157, 0.298039, 0.109804, 1)
+theme_override_fonts/font = ExtResource("2_5ipnt")
+theme_override_font_sizes/font_size = 30
+theme_override_styles/hover = SubResource("StyleBoxFlat_sswwn")
+theme_override_styles/pressed_mirrored = SubResource("StyleBoxFlat_kd01o")
+theme_override_styles/normal = SubResource("StyleBoxFlat_kd01o")
+text = "controles"
+
+[node name="Som" type="Button" parent="VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 15
+size_flags_vertical = 15
+theme_override_colors/font_hover_pressed_color = Color(0.592157, 0.298039, 0.109804, 1)
+theme_override_colors/font_color = Color(0.592428, 0.296089, 0.108924, 1)
+theme_override_colors/font_focus_color = Color(0.592157, 0.298039, 0.109804, 1)
+theme_override_colors/font_pressed_color = Color(0.592157, 0.298039, 0.109804, 1)
+theme_override_fonts/font = ExtResource("2_5ipnt")
+theme_override_font_sizes/font_size = 30
+theme_override_styles/hover = SubResource("StyleBoxFlat_sswwn")
+theme_override_styles/pressed_mirrored = SubResource("StyleBoxFlat_kd01o")
+theme_override_styles/normal = SubResource("StyleBoxFlat_kd01o")
+text = "Som"
+
+[node name="Voltar" type="Button" parent="VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 15
+theme_override_colors/font_hover_pressed_color = Color(0.592157, 0.298039, 0.109804, 1)
+theme_override_colors/font_color = Color(0.592428, 0.296089, 0.108924, 1)
+theme_override_colors/font_focus_color = Color(0.592157, 0.298039, 0.109804, 1)
+theme_override_colors/font_pressed_color = Color(0.592157, 0.298039, 0.109804, 1)
+theme_override_fonts/font = ExtResource("2_5ipnt")
+theme_override_font_sizes/font_size = 30
+theme_override_styles/hover = SubResource("StyleBoxFlat_sswwn")
+theme_override_styles/pressed_mirrored = SubResource("StyleBoxFlat_kd01o")
+theme_override_styles/normal = SubResource("StyleBoxFlat_kd01o")
+text = "Voltar"
+
+[node name="Label" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -293.0
+offset_top = 90.0
+offset_right = 331.0
+offset_bottom = 174.0
+grow_horizontal = 2
+theme_override_colors/font_shadow_color = Color(0.821195, 0.45784, 0.172879, 1)
+theme_override_constants/shadow_offset_x = 10
+theme_override_fonts/font = ExtResource("2_5ipnt")
+theme_override_font_sizes/font_size = 61
+text = "Opcoes"
+horizontal_alignment = 1
+
+[connection signal="pressed" from="VBoxContainer/Controles" to="." method="_on_controles_pressed"]
+[connection signal="pressed" from="VBoxContainer/Som" to="." method="_on_som_pressed"]
+[connection signal="pressed" from="VBoxContainer/Voltar" to="." method="_on_voltar_pressed"]

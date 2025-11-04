@@ -1,0 +1,454 @@
+[gd_scene load_steps=17 format=3 uid="uid://bts0eijaxj23e"]
+
+[ext_resource type="Script" uid="uid://bdrjxnncsdv2v" path="res://Scripts/Ui/character_chooser.gd" id="1_js88w"]
+[ext_resource type="Script" uid="uid://dsq1q64h517lr" path="res://Scripts/Resources/PersonagemData.gd" id="2_7y74p"]
+[ext_resource type="Resource" uid="uid://dauxklsmot80j" path="res://Resources/StatusDePersonagens/Balanced.tres" id="3_wu3bh"]
+[ext_resource type="Resource" uid="uid://dvb80l1dqr4vy" path="res://Resources/StatusDePersonagens/Movement.tres" id="4_j5e71"]
+[ext_resource type="Resource" uid="uid://blsc2051dw333" path="res://Resources/StatusDePersonagens/Strenght.tres" id="5_quuys"]
+[ext_resource type="Texture2D" uid="uid://c5vh775qnp3h7" path="res://Campos/campo de hoquei.png" id="7_x458f"]
+[ext_resource type="StyleBox" uid="uid://3o0xfphbglh5" path="res://Menus/normal.tres" id="8_7y74p"]
+[ext_resource type="StyleBox" uid="uid://g5gxgavcl5iq" path="res://Menus/difrente.tres" id="9_wu3bh"]
+[ext_resource type="StyleBox" uid="uid://dlihx673efnt3" path="res://Menus/hover.tres" id="10_j5e71"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_jv6al"]
+texture = ExtResource("7_x458f")
+modulate_color = Color(0.454524, 0.454524, 0.454524, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_f65rv"]
+bg_color = Color(0.3622662, 0.17640954, 0.0554135, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_70ebj"]
+bg_color = Color(0.81363845, 0.52413166, 0.2671632, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="Theme" id="Theme_70ebj"]
+ProgressBar/styles/background = SubResource("StyleBoxFlat_f65rv")
+ProgressBar/styles/fill = SubResource("StyleBoxFlat_70ebj")
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_js88w"]
+bg_color = Color(0.82029086, 0.43346983, 0.5005903, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+
+[sub_resource type="Theme" id="Theme_7y74p"]
+ProgressBar/styles/background = SubResource("StyleBoxFlat_js88w")
+
+[sub_resource type="Theme" id="Theme_quuys"]
+
+[node name="CharacterChooser" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_js88w")
+status = Array[ExtResource("2_7y74p")]([ExtResource("3_wu3bh"), ExtResource("4_j5e71"), ExtResource("5_quuys")])
+
+[node name="Background" type="Panel" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 2.0
+offset_bottom = 2.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_jv6al")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 87.0
+offset_top = -115.0
+offset_right = 459.0
+offset_bottom = 311.0
+grow_vertical = 2
+
+[node name="Title" type="Label" parent="VBoxContainer"]
+layout_mode = 2
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 32
+text = "Jogador 1"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Status" type="HBoxContainer" parent="VBoxContainer"]
+layout_mode = 2
+
+[node name="Back" type="Button" parent="VBoxContainer/Status"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "<-"
+
+[node name="Selected1" type="Label" parent="VBoxContainer/Status"]
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+text = "EQUILIBRADO"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Next" type="Button" parent="VBoxContainer/Status"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "->"
+
+[node name="ForcaStickada_1" type="ProgressBar" parent="VBoxContainer"]
+custom_minimum_size = Vector2(0, 20)
+layout_mode = 2
+theme = SubResource("Theme_70ebj")
+max_value = 2.0
+show_percentage = false
+
+[node name="Label" type="Label" parent="VBoxContainer/ForcaStickada_1"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = SubResource("Theme_7y74p")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label2" type="Label" parent="VBoxContainer/ForcaStickada_1"]
+layout_mode = 0
+offset_left = 8.0
+offset_right = 83.0
+offset_bottom = 37.0
+text = "FORCA
+"
+
+[node name="Staminamaxima_1" type="ProgressBar" parent="VBoxContainer"]
+custom_minimum_size = Vector2(0, 20)
+layout_mode = 2
+theme = SubResource("Theme_70ebj")
+max_value = 200.0
+show_percentage = false
+
+[node name="Label" type="Label" parent="VBoxContainer/Staminamaxima_1"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = SubResource("Theme_7y74p")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label2" type="Label" parent="VBoxContainer/Staminamaxima_1"]
+layout_mode = 0
+offset_left = 8.0
+offset_right = 83.0
+offset_bottom = 37.0
+text = "STAMINA
+
+"
+
+[node name="Stamina_dren_1" type="ProgressBar" parent="VBoxContainer"]
+custom_minimum_size = Vector2(0, 20)
+layout_mode = 2
+theme = SubResource("Theme_70ebj")
+max_value = 50.0
+show_percentage = false
+
+[node name="Label" type="Label" parent="VBoxContainer/Stamina_dren_1"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = SubResource("Theme_7y74p")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label2" type="Label" parent="VBoxContainer/Stamina_dren_1"]
+layout_mode = 0
+offset_left = 8.0
+offset_right = 83.0
+offset_bottom = 37.0
+text = "DRENAGEM
+
+
+"
+
+[node name="velocidade_1" type="ProgressBar" parent="VBoxContainer"]
+custom_minimum_size = Vector2(0, 20)
+layout_mode = 2
+theme = SubResource("Theme_70ebj")
+max_value = 1000.0
+show_percentage = false
+
+[node name="Label" type="Label" parent="VBoxContainer/velocidade_1"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = SubResource("Theme_7y74p")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label2" type="Label" parent="VBoxContainer/velocidade_1"]
+layout_mode = 0
+offset_left = 5.0
+offset_right = 148.0
+offset_bottom = 17.0
+text = "RAPIDEZ"
+
+[node name="base_1" type="ProgressBar" parent="VBoxContainer"]
+custom_minimum_size = Vector2(0, 20)
+layout_mode = 2
+theme = SubResource("Theme_70ebj")
+max_value = 1000.0
+show_percentage = false
+
+[node name="Label" type="Label" parent="VBoxContainer/base_1"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = SubResource("Theme_7y74p")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label2" type="Label" parent="VBoxContainer/base_1"]
+layout_mode = 0
+offset_left = 5.0
+offset_right = 148.0
+offset_bottom = 17.0
+text = "BASE"
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -469.0
+offset_top = -115.0
+offset_right = -97.0
+offset_bottom = 315.0
+grow_horizontal = 0
+grow_vertical = 2
+
+[node name="Title" type="Label" parent="VBoxContainer2"]
+layout_mode = 2
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 32
+text = "Jogador 2"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Status" type="HBoxContainer" parent="VBoxContainer2"]
+layout_mode = 2
+
+[node name="Back" type="Button" parent="VBoxContainer2/Status"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "<-"
+
+[node name="Selected2" type="Label" parent="VBoxContainer2/Status"]
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+text = "EQUILIBRADO"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Next" type="Button" parent="VBoxContainer2/Status"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "->"
+
+[node name="ForcaStickada_2" type="ProgressBar" parent="VBoxContainer2"]
+custom_minimum_size = Vector2(0, 20)
+layout_mode = 2
+theme = SubResource("Theme_70ebj")
+max_value = 2.0
+show_percentage = false
+
+[node name="Label" type="Label" parent="VBoxContainer2/ForcaStickada_2"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = SubResource("Theme_7y74p")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label2" type="Label" parent="VBoxContainer2/ForcaStickada_2"]
+layout_mode = 0
+offset_left = 8.0
+offset_right = 83.0
+offset_bottom = 37.0
+text = "FORCA
+"
+
+[node name="Staminamaxima_2" type="ProgressBar" parent="VBoxContainer2"]
+custom_minimum_size = Vector2(0, 20)
+layout_mode = 2
+theme = SubResource("Theme_70ebj")
+max_value = 200.0
+show_percentage = false
+
+[node name="Label" type="Label" parent="VBoxContainer2/Staminamaxima_2"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = SubResource("Theme_7y74p")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label2" type="Label" parent="VBoxContainer2/Staminamaxima_2"]
+layout_mode = 0
+offset_left = 8.0
+offset_right = 83.0
+offset_bottom = 37.0
+text = "STAMINA
+
+"
+
+[node name="Stamina_dren_2" type="ProgressBar" parent="VBoxContainer2"]
+custom_minimum_size = Vector2(0, 20)
+layout_mode = 2
+theme = SubResource("Theme_70ebj")
+max_value = 50.0
+show_percentage = false
+
+[node name="Label" type="Label" parent="VBoxContainer2/Stamina_dren_2"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = SubResource("Theme_7y74p")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label2" type="Label" parent="VBoxContainer2/Stamina_dren_2"]
+layout_mode = 0
+offset_left = 8.0
+offset_right = 83.0
+offset_bottom = 37.0
+text = "DRENAGEM
+
+
+"
+
+[node name="velocidade_2" type="ProgressBar" parent="VBoxContainer2"]
+custom_minimum_size = Vector2(0, 20)
+layout_mode = 2
+theme = SubResource("Theme_70ebj")
+max_value = 1000.0
+show_percentage = false
+
+[node name="Label" type="Label" parent="VBoxContainer2/velocidade_2"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = SubResource("Theme_7y74p")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label2" type="Label" parent="VBoxContainer2/velocidade_2"]
+layout_mode = 0
+offset_left = 5.0
+offset_right = 148.0
+offset_bottom = 17.0
+text = "RAPIDEZ"
+
+[node name="base_2" type="ProgressBar" parent="VBoxContainer2"]
+custom_minimum_size = Vector2(0, 20)
+layout_mode = 2
+theme = SubResource("Theme_70ebj")
+max_value = 1000.0
+show_percentage = false
+
+[node name="Label" type="Label" parent="VBoxContainer2/base_2"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = SubResource("Theme_7y74p")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label2" type="Label" parent="VBoxContainer2/base_2"]
+layout_mode = 0
+offset_left = 5.0
+offset_right = 148.0
+offset_bottom = 17.0
+text = "BASE"
+
+[node name="Start" type="Button" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -88.0
+offset_top = -77.0
+offset_right = 82.0
+offset_bottom = -10.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.7656246, 0.4444742, 0.12007328, 1)
+theme_override_styles/normal = ExtResource("8_7y74p")
+theme_override_styles/pressed = ExtResource("9_wu3bh")
+theme_override_styles/hover = ExtResource("10_j5e71")
+text = "JOGAR
+"
+
+[node name="Voltar" type="Button" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -88.0
+offset_right = 82.0
+offset_bottom = 67.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = SubResource("Theme_quuys")
+theme_override_colors/font_color = Color(0.7656246, 0.4444742, 0.12007328, 1)
+theme_override_styles/normal = ExtResource("8_7y74p")
+theme_override_styles/pressed = ExtResource("9_wu3bh")
+theme_override_styles/hover = ExtResource("10_j5e71")
+text = "VOLTAR
+"
+
+[connection signal="pressed" from="VBoxContainer/Status/Back" to="." method="_on_back_pressed" binds= [1]]
+[connection signal="pressed" from="VBoxContainer/Status/Next" to="." method="next_pressed" binds= [1]]
+[connection signal="pressed" from="VBoxContainer2/Status/Back" to="." method="_on_back_pressed" binds= [2]]
+[connection signal="pressed" from="VBoxContainer2/Status/Next" to="." method="next_pressed" binds= [2]]
+[connection signal="pressed" from="Start" to="." method="_on_start_pressed"]
+[connection signal="pressed" from="Voltar" to="." method="_on_voltar_pressed"]

@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://d3udmmrw73suk"
+path="res://.godot/imported/bola a tocar na tabela.mp3-e4c85c5f5d564c24631cd9bf1489f269.mp3str"
+
+[deps]
+
+source_file="res://bola a tocar na tabela.mp3"
+dest_files=["res://.godot/imported/bola a tocar na tabela.mp3-e4c85c5f5d564c24631cd9bf1489f269.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

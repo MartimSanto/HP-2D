@@ -1,0 +1,24 @@
+[gd_scene load_steps=5 format=3 uid="uid://bynwccpkhushy"]
+
+[ext_resource type="Script" uid="uid://tic7pmwc2hc4" path="res://Camera/canvas_layer.gd" id="1_v2lfg"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_v2lfg"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tg4cr"]
+bg_color = Color(0, 0, 0, 1)
+
+[sub_resource type="Theme" id="Theme_0qrqu"]
+ProgressBar/styles/background = SubResource("StyleBoxFlat_v2lfg")
+ProgressBar/styles/fill = SubResource("StyleBoxFlat_tg4cr")
+
+[node name="CanvasLayer" type="CanvasLayer"]
+script = ExtResource("1_v2lfg")
+
+[node name="ProgressBar" type="ProgressBar" parent="."]
+offset_right = 140.0
+offset_bottom = 27.0
+theme = SubResource("Theme_0qrqu")
+min_value = 1.0
+max_value = 1.4
+value = 1.25
+show_percentage = false

@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="200" viewBox="0 0 800 200" role="img" aria-label="Hoquei em Patins logo">
+  <defs>
+    <linearGradient id="g" x1="0" x2="1">
+      <stop offset="0%" stop-color="#DEB887"/>
+      <stop offset="100%" stop-color="#A0522D"/>
+    </linearGradient>
+    <filter id="s" x="-50%" y="-50%" width="200%" height="200%">
+      <feDropShadow dx="6" dy="6" stdDeviation="0" flood-color="#5D4037" flood-opacity="1"/>
+    </filter>
+  </defs>
+
+  <!-- Emblema: roda/puck + stick estilizado -->
+  <g transform="translate(40,20)" filter="url(#s)">
+    <!-- outer wheel/puck -->
+    <circle cx="80" cy="80" r="64" fill="url(#g)" stroke="#2F1B14" stroke-width="6" />
+    <!-- inner hole -->
+    <circle cx="80" cy="80" r="28" fill="#FAF0E6" stroke="#2F1B14" stroke-width="4" />
+    <!-- speed streak -->
+    <path d="M140 60 C 200 40, 260 30, 340 40" stroke="#8B4513" stroke-width="6" fill="none" stroke-linecap="round" opacity="0.9"/>
+    <!-- stick (diagonal) -->
+    <rect x="20" y="120" width="220" height="14" rx="6" ry="6" transform="rotate(-18 130 127)" fill="#2F1B14" />
+    <rect x="200" y="122" width="40" height="4" transform="rotate(-18 220 124)" fill="#DEB887" opacity="0.9" />
+  </g>
+
+  <!-- Texto: HP grande + HOQUEI EM PATINS abaixo -->
+  <g transform="translate(280,40)">
+    <text x="0" y="110" font-family="'Press Start 2P', monospace, Arial" font-size="140" fill="#FAF0E6" stroke="#5D4037" stroke-width="4">HP</text>
+    <text x="0" y="160" font-family="'Press Start 2P', monospace, Arial" font-size="32" fill="#DEB887" letter-spacing="4">HOQUEI EM PATINS</text>
+  </g>
+
+</svg>

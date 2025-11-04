@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="StatusData" load_steps=2 format=3 uid="uid://dvb80l1dqr4vy"]
+
+[ext_resource type="Script" uid="uid://dsq1q64h517lr" path="res://Scripts/Resources/PersonagemData.gd" id="1_fb78y"]
+
+[resource]
+script = ExtResource("1_fb78y")
+Name = "AGIL"
+maxima_forca_stickada = 1.15
+stamina_regen_time = 11.0
+stamina_regen_rate = 10.0
+velocidade_base = 500.0
+velocidade_corrida = 670.0
+metadata/_custom_type_script = "uid://dsq1q64h517lr"

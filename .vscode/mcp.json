@@ -1,0 +1,20 @@
+{
+  "inputs": [
+    {
+      "type": "promptString",
+      "id": "supabase-access-token",
+      "description": "Supabase personal access token",
+      "password": true
+    }
+  ],
+  "servers": {
+    "supabase": {
+      "command": "cmd",
+      "args": ["/c", "npx", "-y", "@supabase/mcp-server-supabase@latest", "--project-ref=luvrncpemfpwwtovoiwr"],
+      "env": {
+        "SUPABASE_ACCESS_TOKEN": "sbp_cec0c9262cf05e8e54c6fe94d764492606920c6d"
+      }
+    }
+  }
+}
+ 

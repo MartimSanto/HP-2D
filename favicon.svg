@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <!-- Brown-themed favicon for HP 2D -->
+  <rect width="64" height="64" rx="10" fill="#8B5A2B" />
+  <!-- subtle puck circle -->
+  <circle cx="44" cy="44" r="8" fill="#3e2a18" opacity="0.9" />
+  <!-- cream highlight -->
+  <circle cx="42" cy="42" r="3" fill="#f2e6d9" opacity="0.9" />
+  <!-- HP letters, centered -->
+  <text x="50%" y="50%" font-family="'Press Start 2P', Arial, sans-serif" font-size="18" fill="#f2e6d9" font-weight="700" text-anchor="middle" dominant-baseline="middle">HP</text>
+</svg>

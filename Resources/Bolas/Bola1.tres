@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="BolaData" load_steps=2 format=3 uid="uid://rboaqsfu8wcg"]
+
+[ext_resource type="Script" uid="uid://d2w5hdaju867r" path="res://Scripts/Resources/BolaData.gd" id="1_8fgvb"]
+
+[resource]
+script = ExtResource("1_8fgvb")
+velocidade = 625.0
+metadata/_custom_type_script = "uid://d2w5hdaju867r"

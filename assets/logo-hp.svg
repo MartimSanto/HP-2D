@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="300" viewBox="0 0 1200 300" role="img" aria-label="HP — Hoquei Patins">
+  <!-- Logo desenhado para encaixar no tema castanho/creme do site -->
+  <defs>
+    <filter id="ds" x="-50%" y="-50%" width="200%" height="200%">
+      <feDropShadow dx="8" dy="8" stdDeviation="0" flood-color="#5D4037" flood-opacity="1"/>
+    </filter>
+  </defs>
+
+  <!-- Fundo transparente para encaixar no header -->
+  <g transform="translate(0,0)">
+    <!-- Puck à esquerda -->
+    <g transform="translate(120,150)" filter="url(#ds)">
+      <circle r="80" fill="#DEB887" stroke="#2F1B14" stroke-width="6"/>
+      <circle r="36" fill="#FAF0E6" stroke="#2F1B14" stroke-width="4"/>
+    </g>
+
+    <!-- Letras HP maiores -->
+    <text x="320" y="190" font-family="'Press Start 2P', monospace, Arial" font-size="220" font-weight="700" fill="#FAF0E6" stroke="#8B4513" stroke-width="6" letter-spacing="6">HP</text>
+
+    <!-- Nome completo abaixo (sem slogan) -->
+    <text x="320" y="260" font-family="'Press Start 2P', monospace, Arial" font-size="34" fill="#DEB887" letter-spacing="2">HOQUEI PATINS</text>
+  </g>
+</svg>
